@@ -1,4 +1,4 @@
-// Clase Personaje: define cada entidad del banner con 4 propiedades y metodos de instancia
+
 class Personaje {
     constructor(nombre, rol, rareza, stock) {
         this.nombre = nombre;
@@ -7,7 +7,6 @@ class Personaje {
         this.stock = stock;
     }
 
-    // Descuenta 1 unidad del stock del personaje si hay disponibilidad
     consumirStock() {
         if (this.stock > 0) {
             this.stock -= 1;
@@ -16,7 +15,6 @@ class Personaje {
         return false;
     }
 
-    // Calcula el porcentaje de stock de este personaje respecto al total del pool
     calcularPorcentajeStock(stockTotal) {
         if (stockTotal <= 0) {
             return 0;
@@ -24,7 +22,6 @@ class Personaje {
         return ((this.stock / stockTotal) * 100).toFixed(1);
     }
 
-    // Devuelve el estado incluyendo el nombre y el stock del personaje
     obtenerEstado() {
         return (
             this.nombre +
@@ -40,10 +37,9 @@ class Personaje {
     }
 }
 
-// Funcion flecha con parametros para calcular intentos restantes
 const calcularIntentosRestantes = (actuales, maximos) => maximos - actuales;
 
-// Funcion de entrada: encapsula el prompt y valida la respuesta
+
 function pedirIntento(restantes, actual, maximo) {
     let opcion = prompt(
         "Intento " + actual + " de " + maximo + " (Te quedan " + restantes + " intentos)\n\n" +
@@ -57,13 +53,13 @@ function pedirIntento(restantes, actual, maximo) {
     return opcion;
 }
 
-// Funcion con parametro y return para tirar el Gacha desde el pool
+
 function tirarGacha(pool) {
     let numeroAleatorio = Math.floor(Math.random() * pool.length);
     return pool[numeroAleatorio];
 }
 
-// Funcion tradicional para mostrar el resultado individual y notificar con alert
+
 function mostrarResultado(personaje, intentosActuales, maximo) {
     const pudoInvocar = personaje.consumirStock();
 
@@ -79,7 +75,7 @@ function mostrarResultado(personaje, intentosActuales, maximo) {
     console.log("---------------------------------------");
 }
 
-// Recorre el pool con for...of mostrando el nombre, stock y porcentaje de cada personaje
+
 function listarPool(lista) {
     let stockTotal = 0;
     for (const personaje of lista) {
@@ -94,11 +90,11 @@ function listarPool(lista) {
     console.log("Total de personajes en el pool: " + lista.length + " | Stock total acumulado: " + stockTotal);
 }
 
-// Funcion principal que ejecuta la simulacion al presionar el boton en la pagina
+
 function iniciarSimulador() {
     alert("Bienvenido al simulador de invocaciones de Jujutsu Kaisen.");
 
-    // Instanciacion de personajes con new
+
     const pYuji = new Personaje("Yuji Itadori", "Estudiante", "Comun", 5);
     const pGojo = new Personaje("Satoru Gojo", "Hechicero Especial", "Legendario", 2);
     const pNobara = new Personaje("Nobara Kugisaki", "Maldicion de Sangre", "Raro", 4);
@@ -110,13 +106,12 @@ function iniciarSimulador() {
     const pSukuna = new Personaje("Sukuna", "Rey de las Maldiciones", "Legendario", 1);
     const pNanami = new Personaje("Kento Nanami", "Hechicero Especial", "Legendario", 3);
 
-    // Prueba directa de metodo de instancia sobre un objeto
+
     console.log("--- PRUEBA DIRECTA DE METODO EN OBJETO ---");
     console.log("Antes -> " + pGojo.obtenerEstado());
     pGojo.consumirStock();
     console.log("Despues de consumirStock() -> " + pGojo.obtenerEstado());
 
-    // Pool de personajes y manipulacion de array (Modulo 4)
     const personajesPool = [
         pYuji,
         pGojo,
@@ -139,7 +134,7 @@ function iniciarSimulador() {
     const personajeEliminado = personajesPool.pop();
     console.log("Se ha eliminado el elemento: " + personajeEliminado.obtenerEstado());
 
-    // Busqueda por nombre usando includes e indexOf
+
     let personajeBuscado = prompt("¿Que personaje deseas buscar en el pool actual?");
     if (personajeBuscado !== null) {
         const nombresEnPool = personajesPool.map((personaje) => personaje.nombre);
@@ -151,14 +146,13 @@ function iniciarSimulador() {
         }
     }
 
-    // Reemplazo por indice con splice
+
     const pMiwa = new Personaje("Kasumi Miwa", "Estudiante", "Comun", 5);
     personajesPool.splice(2, 1, pMiwa);
     console.log("Se ha actualizado el pool mediante splice.");
 
     listarPool(personajesPool);
 
-    // Flujo principal de intentos
     const maxIntentos = 3;
     let intentos = 0;
     let resumenInvocaciones = "";
@@ -183,7 +177,7 @@ function iniciarSimulador() {
         resumenInvocaciones = resumenInvocaciones + "\nIntento " + intentos + ": " + personajeObtenido.obtenerEstado();
     }
 
-    // Salida final y resumen
+
     console.log("=======================================");
     console.log("RESUMEN FINAL DE TUS INVOCACIONES GACHA:");
     console.log(resumenInvocaciones);
