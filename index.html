@@ -3,11 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JJK Phantom Parade - Pre-Entrega 2</title>   
+    <title>Simulador Gacha - Jujutsu Kaisen</title>
     <script src="js/main.js" defer></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            color: #f4f4f8;
+            background: radial-gradient(circle at top, #2a1442 0%, #120d1d 55%, #09080f 100%);
+            padding: 24px;
+        }
+
+        .panel {
+            max-width: 540px;
+            width: 100%;
+            background: rgba(20, 16, 32, 0.9);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+            text-align: center;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #c084fc;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.55;
+            color: #d1cde0;
+            margin-bottom: 22px;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+        .btn-principal {
+            background-color: #9333ea;
+            color: #ffffff;
+        }
+
+        .btn-secundario {
+            background-color: #272238;
+            color: #e9d5ff;
+            border: 1px solid rgba(192, 132, 252, 0.4);
+        }
+
+        .nota-consola {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #a59ec2;
+        }
+    </style>
 </head>
 <body>
-    <h1>Jujutsu Kaisen Phantom Parade - Simulador de Hechiceros</h1>
-    <p>Abre la consola del navegador (F12) o interactúa con el menú emergente del juego.</p>
+    <main class="panel">
+        <span class="etiqueta">Jujutsu Kaisen Gacha</span>
+        <h1>Simulador de Invocaciones</h1>
+        <p>
+            Haz clic en iniciar para ejecutar el simulador mediante cuadros de dialogo y revisar
+            el pool, el stock de cada personaje y el resumen de tiradas en la consola.
+        </p>
+
+        <div class="acciones">
+            <button type="button" class="btn-principal" onclick="iniciarSimulador()">
+                Iniciar simulacion
+            </button>
+            <button type="button" class="btn-secundario" onclick="alert('Abre las herramientas del desarrollador (F12 o clic derecho -> Inspeccionar) y entra a la pestana Console para ver el detalle y el stock de cada personaje.')">
+                Ver ayuda de consola
+            </button>
+        </div>
+
+        <p class="nota-consola">
+            Consejo: ten abierta la consola (F12) para seguir el stock de cada personaje en tiempo real.
+        </p>
+    </main>
 </body>
 </html>
