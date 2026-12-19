@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador Gacha - Jujutsu Kaisen</title>
+    <title>Jujutsu Kaisen - Gacha, Tienda y Exorcismo</title>
     <script src="js/main.js" defer></script>
     <style>
         * {
@@ -14,109 +14,308 @@
 
         body {
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             font-family: Arial, sans-serif;
             color: #f4f4f8;
             background: radial-gradient(circle at top, #2a1442 0%, #120d1d 55%, #09080f 100%);
-            padding: 24px;
+            padding: 28px 18px 60px;
         }
 
-        .panel {
-            max-width: 540px;
-            width: 100%;
-            background: rgba(20, 16, 32, 0.9);
+        .contenedor {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .cabecera {
+            background: rgba(20, 16, 32, 0.92);
             border: 1px solid rgba(168, 85, 247, 0.35);
             border-radius: 14px;
-            padding: 28px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-            text-align: center;
+            padding: 24px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .etiqueta {
-            display: inline-block;
             font-size: 12px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             color: #c084fc;
-            margin-bottom: 10px;
+            display: block;
+            margin-bottom: 6px;
         }
 
         h1 {
-            font-size: 26px;
-            margin-bottom: 12px;
-            color: #ffffff;
+            font-size: 28px;
         }
 
-        p {
-            font-size: 15px;
-            line-height: 1.55;
-            color: #d1cde0;
-            margin-bottom: 22px;
+        .subtitulo {
+            color: #cfc9e3;
+            margin-top: 6px;
+            font-size: 14px;
         }
 
-        .acciones {
+        .hud {
             display: flex;
             gap: 12px;
-            justify-content: center;
             flex-wrap: wrap;
+        }
+
+        .hud-box {
+            background: #221b36;
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            border-radius: 10px;
+            padding: 12px 16px;
+            min-width: 140px;
+        }
+
+        .hud-box span {
+            display: block;
+            font-size: 12px;
+            color: #b7aed4;
+        }
+
+        .hud-box strong {
+            font-size: 20px;
+            color: #e9d5ff;
+        }
+
+        .panel-bloque {
+            background: rgba(20, 16, 32, 0.92);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        .panel-bloque h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .fila-botones {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            margin-bottom: 14px;
         }
 
         button {
             cursor: pointer;
             border: none;
             border-radius: 8px;
-            padding: 12px 20px;
+            padding: 11px 16px;
             font-size: 14px;
             font-weight: bold;
-            transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.2s ease;
+            transition: transform 0.15s ease, opacity 0.2s ease;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             transform: translateY(-1px);
             opacity: 0.95;
         }
 
-        .btn-principal {
-            background-color: #9333ea;
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-gacha {
+            background: #a855f7;
+            color: #ffffff;
+        }
+
+        .btn-grado-a {
+            background: #4c1d95;
+            color: #f3e8ff;
+            border: 1px solid #a855f7;
+        }
+
+        .btn-grado-b {
+            background: #6b21a8;
+            color: #ffffff;
+        }
+
+        .btn-grado-c {
+            background: #9333ea;
             color: #ffffff;
         }
 
         .btn-secundario {
-            background-color: #272238;
+            background: #272238;
             color: #e9d5ff;
             border: 1px solid rgba(192, 132, 252, 0.4);
         }
 
-        .nota-consola {
-            margin-top: 20px;
+        .btn-comprar {
+            background: #7e22ce;
+            color: #ffffff;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .requisitos-exorcismo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
             font-size: 13px;
-            color: #a59ec2;
+            color: #ddd6fe;
+            margin-bottom: 12px;
+        }
+
+        .req-item {
+            background: #171226;
+            border-radius: 8px;
+            padding: 10px 12px;
+            border: 1px solid rgba(192, 132, 252, 0.22);
+        }
+
+        .registro-evento {
+            background: #110d1c;
+            border-left: 3px solid #c084fc;
+            padding: 12px 14px;
+            border-radius: 6px;
+            color: #e5defa;
+            font-size: 14px;
+        }
+
+        .grid-personajes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 14px;
+        }
+
+        .tarjeta {
+            background: rgba(20, 16, 32, 0.95);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 155px;
+            object-fit: contain;
+            object-position: center;
+            padding: 8px;
+            background: #140f24;
+        }
+
+        .tarjeta-cuerpo {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .rareza {
+            font-size: 12px;
+            color: #c084fc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tarjeta h3 {
+            font-size: 18px;
+        }
+
+        .descripcion {
+            font-size: 13px;
+            color: #cfc9e3;
+            line-height: 1.45;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #e9d5ff;
+            margin-top: 4px;
+            margin-bottom: 8px;
         }
     </style>
 </head>
 <body>
-    <main class="panel">
-        <span class="etiqueta">Jujutsu Kaisen Gacha</span>
-        <h1>Simulador de Invocaciones</h1>
-        <p>
-            Haz clic en iniciar para ejecutar el simulador mediante cuadros de dialogo y revisar
-            el pool, el stock de cada personaje y el resumen de tiradas en la consola.
-        </p>
+    <div class="contenedor">
+        <header class="cabecera">
+            <div>
+                <span class="etiqueta">Jujutsu Kaisen · Pre-entrega 6</span>
+                <h1>Simulador, Tienda y Exorcismo</h1>
+                <p class="subtitulo">
+                    Hace tu tirada diaria gacha, compra personajes faltantes (5 kaisen) y exorcisa por grado en Kioto o Fushima.
+                </p>
+            </div>
+            <div class="hud">
+                <div class="hud-box">
+                    <span>Saldo Kaisen</span>
+                    <strong id="saldo-kaisen">0</strong>
+                </div>
+                <div class="hud-box">
+                    <span>Tu equipo</span>
+                    <strong id="cantidad-equipo">0</strong>
+                </div>
+                <div class="hud-box">
+                    <span>Comunes / Raros / Esp.</span>
+                    <strong id="conteo-grados">0 / 0 / 0</strong>
+                </div>
+            </div>
+        </header>
 
-        <div class="acciones">
-            <button type="button" class="btn-principal" onclick="iniciarSimulador()">
-                Iniciar simulacion
-            </button>
-            <button type="button" class="btn-secundario" onclick="alert('Abre las herramientas del desarrollador (F12 o clic derecho -> Inspeccionar) y entra a la pestana Console para ver el detalle y el stock de cada personaje.')">
-                Ver ayuda de consola
-            </button>
-        </div>
+        <section class="panel-bloque">
+            <h2>1. Tirada diaria Gacha y consultas (consola)</h2>
+            <p class="subtitulo">Conserva la tirada diaria por cuadros de dialogo y suma funciones de orden superior sobre el pool.</p>
+            <div class="fila-botones">
+                <button type="button" id="btn-gacha-diario" class="btn-gacha">
+                    Iniciar tirada diaria Gacha
+                </button>
+                <button type="button" id="btn-ver-equipo" class="btn-secundario">
+                    Ver mi equipo en consola
+                </button>
+                <button type="button" id="btn-buscar-hos" class="btn-secundario">
+                    Buscar / Filtrar pool (prompt)
+                </button>
+                <button type="button" id="btn-reporte-hos" class="btn-secundario">
+                    Reporte stock y equipo (consola)
+                </button>
+            </div>
+        </section>
 
-        <p class="nota-consola">
-            Consejo: ten abierta la consola (F12) para seguir el stock de cada personaje en tiempo real.
-        </p>
-    </main>
+        <section class="panel-bloque">
+            <h2>2. Exorcismos diarios por grado (1 por grado al dia)</h2>
+            <div class="requisitos-exorcismo">
+                <div class="req-item" id="req-a">A · Comun: 0/2 necesarios (+1 kaisen)</div>
+                <div class="req-item" id="req-b">B · Raro: 0/1 necesario (+2 kaisen)</div>
+                <div class="req-item" id="req-c">C · Especial: 0/1 necesario (+3 kaisen)</div>
+            </div>
+
+            <div class="fila-botones">
+                <button type="button" id="btn-exorcismo-a" class="btn-grado-a">
+                    Exorcismo A (Comun · +1 kaisen)
+                </button>
+                <button type="button" id="btn-exorcismo-b" class="btn-grado-b">
+                    Exorcismo B (Raro · +2 kaisen)
+                </button>
+                <button type="button" id="btn-exorcismo-c" class="btn-grado-c">
+                    Exorcismo C (Especial · +3 kaisen)
+                </button>
+            </div>
+
+            <p id="mensaje-evento" class="registro-evento">
+                Aun no tenes personajes en tu equipo. Hace la tirada diaria gacha o compra un personaje (5 kaisen) para habilitar exorcismos.
+            </p>
+        </section>
+
+        <section>
+            <h2 style="margin-bottom: 14px;">3. Tienda de personajes (5 kaisen · Stock inicial: 5)</h2>
+            <div id="catalogo-personajes" class="grid-personajes"></div>
+        </section>
+    </div>
 </body>
 </html>
